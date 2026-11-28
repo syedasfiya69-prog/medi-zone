@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediZone — Trusted Online Pharmacy &amp; Healthcare Essentials</title>
+  <meta name="description" content="MediZone is a clean, responsive online medicine shopping platform featuring organized therapeutic categories, instant search, cart management, and streamlined checkout.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="top-banner" role="region" aria-label="Promotions">
+    <p>Free express delivery on orders above <strong>&#8377;499</strong> &bull; Use code <code>MEDI10</code> for 10% off &bull; 100% Genuine &amp; Pharmacist-Verified Medicines</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#shop" class="brand" id="brand-home" aria-label="MediZone Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="currentColor"/>
+            <path d="M15.5 9.5h5v6h6v5h-6v6h-5v-6h-6v-5h6v-6z" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>MediZone</strong>
+          <small>Online Pharmacy</small>
+        </span>
+      </a>
+
+      <search class="header-search">
+        <form id="search-form" role="search">
+          <label class="visually-hidden" for="medicine-search">Search medicines, salts, or categories</label>
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5"/>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="medicine-search"
+            name="q"
+            placeholder="Search medicines, compositions, or symptoms (e.g. Paracetamol, Vitamin D3)..."
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="search"
+          >
+          <button type="button" id="clear-search-btn" class="clear-search-btn" hidden aria-label="Clear search">&times;</button>
+          <button type="submit" class="search-submit-btn">Search</button>
+        </form>
+      </search>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link is-active" data-view-target="shop">Browse</button>
+        <button type="button" class="nav-link" data-view-target="cart">
+          Cart
+          <span class="badge-pill" id="nav-cart-count">0</span>
+        </button>
+        <button type="button" class="nav-link" data-view-target="checkout">Checkout</button>
+        <button type="button" class="cart-summary-btn" id="open-cart-drawer-btn" aria-label="Open quick cart summary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M2 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6"/>
+          </svg>
+          <span id="drawer-cart-total">&#8377;0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content">
+    <!-- ==================== SHOP / PRODUCT BROWSING VIEW ==================== -->
+    <section id="shop-view" class="view-section">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">Trusted Digital Healthcare Storefront</span>
+            <h1>Healthcare Essentials &amp; Genuine Medicines, Delivered Fast</h1>
+            <p class="hero-subtitle">
+              Browse pharmacist-verified OTC remedies, chronic care prescriptions, daily vitamins, and first-aid essentials organized into intuitive therapeutic categories.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog-section" class="btn btn-primary">Explore Medicines</a>
+              <button type="button" class="btn btn-outline" id="hero-vitamins-btn">Shop Vitamins &amp; Wellness</button>
+            </div>
+            <ul class="trust-strip" aria-label="Service guarantees">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+                100% Authentic Stock
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                Same-Day Dispatch
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Secure Checkout
+              </li>
+            </ul>
+          </div>
+
+          <aside class="hero-panel" aria-label="Pharmacy highlights">
+            <div class="panel-card">
+              <div class="panel-header">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Live Storefront Status</span>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-box">
+                  <strong id="stat-product-count">12</strong>
+                  <span>Verified Products</span>
+                </div>
+                <div class="stat-box">
+                  <strong>6</strong>
+                  <span>Health Categories</span>
+                </div>
+                <div class="stat-box">
+                  <strong>24/7</strong>
+                  <span>Order Support</span>
+                </div>
+                <div class="stat-box">
+                  <strong>&#8377;499+</strong>
+                  <span>Free Shipping</span>
+                </div>
+              </div>
+              <div class="promo-callout">
+                <div>
+                  <span class="callout-label">Instant Member Offer</span>
+                  <p>Save 10% with <strong>MEDI10</strong> at checkout</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary" data-view-target="cart">Go to Cart</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Categories -->
+      <section class="categories-section container" aria-labelledby="categories-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="categories-heading">Shop by Therapeutic Category</h2>
+            <p>Select a category to filter medicines instantly</p>
+          </div>
+          <button type="button" class="text-btn" id="reset-filters-btn">View All Categories</button>
+        </div>
+        <div class="category-grid" id="category-cards" role="group" aria-label="Medicine categories">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <!-- Catalog -->
+      <section id="catalog-section" class="catalog-section container" aria-labelledby="catalog-heading">
+        <div class="catalog-toolbar">
+          <div>
+            <h2 id="catalog-heading">Medicine &amp; Wellness Catalog</h2>
+            <p class="results-meta" id="results-meta">Showing 12 products</p>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="type-filter" role="group" aria-label="Filter by prescription requirement">
+              <button type="button" class="chip is-active" data-rx-filter="all">All</button>
+              <button type="button" class="chip" data-rx-filter="otc">OTC Only</button>
+              <button type="button" class="chip" data-rx-filter="rx">Rx Required</button>
+            </div>
+
+            <div class="sort-wrap">
+              <label for="sort-select">Sort by</label>
+              <select id="sort-select" name="sort">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Highest Rated</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="empty-state" id="empty-catalog-state" hidden>
+          <h3>No matching medicines found</h3>
+          <p>Try searching another medicine name, active ingredient, or reset your category filters.</p>
+          <button type="button" class="btn btn-primary" id="empty-reset-btn">Reset All Filters</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== CART PAGE VIEW ==================== -->
+    <section id="cart-view" class="view-section container" hidden aria-labelledby="cart-page-heading">
+      <div class="page-breadcrumb">
+        <button type="button" class="text-btn" data-view-target="shop">&larr; Continue Browsing Medicines</button>
+      </div>
+      <div class="page-title-row">
+        <h1 id="cart-page-heading">Your Shopping Cart</h1>
+        <span class="results-meta" id="cart-page-subtitle">0 items</span>
+      </div>
+
+      <div class="cart-layout" id="cart-filled-layout">
+        <div class="cart-items-panel">
+          <ul class="cart-list" id="cart-page-list">
+            <!-- Populated by app.js -->
+          </ul>
+        </div>
+
+        <aside class="summary-card" aria-label="Order summary">
+          <h2>Order Summary</h2>
+
+          <form id="promo-form" class="promo-form">
+            <label for="promo-input">Have a coupon code?</label>
+            <div class="promo-input-row">
+              <input type="text" id="promo-input" name="promo" placeholder="Try MEDI10 or HEALTH50" autocapitalize="characters" spellcheck="false">
+              <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+            </div>
+            <p class="promo-feedback" id="promo-feedback" role="status"></p>
+          </form>
+
+          <dl class="price-breakdown">
+            <div class="price-row">
+              <dt>Item Subtotal</dt>
+              <dd id="summary-subtotal">&#8377;0.00</dd>
+            </div>
+            <div class="price-row savings">
+              <dt>Product MRP Savings</dt>
+              <dd id="summary-mrp-savings">-&#8377;0.00</dd>
+            </div>
+            <div class="price-row savings" id="promo-discount-row" hidden>
+              <dt>Promo Discount (<span id="applied-promo-code"></span>)</dt>
+              <dd id="summary-promo-discount">-&#8377;0.00</dd>
+            </div>
+            <div class="price-row">
+              <dt>Delivery Fee</dt>
+              <dd id="summary-delivery">&#8377;40.00</dd>
+            </div>
+            <div class="price-row total">
+              <dt>Total Payable</dt>
+              <dd id="summary-total">&#8377;0.00</dd>
+            </div>
+          </dl>
+
+          <p class="delivery-nudge" id="delivery-nudge"></p>
+
+          <button type="button" class="btn btn-primary btn-block" id="proceed-checkout-btn">Proceed to Checkout</button>
+        </aside>
+      </div>
+
+      <div class="empty-state" id="cart-empty-state" hidden>
+        <h3>Your MediZone cart is empty</h3>
+        <p>Browse our categorized medicines, supplements, and healthcare devices to add items to your cart.</p>
+        <button type="button" class="btn btn-primary" data-view-target="shop">Browse Medicines</button>
+      </div>
+    </section>
+
+    <!-- ==================== CHECKOUT PAGE VIEW ==================== -->
+    <section id="checkout-view" class="view-section container" hidden aria-labelledby="checkout-page-heading">
+      <div class="page-breadcrumb">
+        <button type="button" class="text-btn" data-view-target="cart">&larr; Back to Cart</button>
+      </div>
+      <div class="page-title-row">
+        <h1 id="checkout-page-heading">Secure Checkout</h1>
+        <span class="results-meta">Fast, verified pharmacy fulfillment</span>
+      </div>
+
+      <div class="empty-state" id="checkout-empty-guard" hidden>
+        <h3>No items ready for checkout</h3>
+        <p>Please add at least one medicine or healthcare item to your cart before checking out.</p>
+        <button type="button" class="btn btn-primary" data-view-target="shop">Browse Medicines</button>
+      </div>
+
+      <div class="checkout-layout" id="checkout-main-layout">
+        <form id="checkout-form" class="checkout-form" method="POST" action="#order-confirmed" novalidate>
+          <div id="checkout-error-summary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+
+          <fieldset class="form-card">
+            <legend>1. Patient &amp; Delivery Details</legend>
+
+            <div class="field">
+              <label for="customer-name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="customer-name" name="full_name" autocomplete="name" required minlength="2" maxlength="100" enterkeyhint="next" aria-describedby="name-err">
+              <span class="field-error" id="name-err"></span>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field">
+                <label for="customer-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="customer-email" name="email" autocomplete="email" inputmode="email" required autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="email-err">
+                <span class="field-error" id="email-err"></span>
+              </div>
+
+              <div class="field">
+                <label for="customer-phone">Mobile number <span class="req" aria-hidden="true">*</span></label>
+                <input type="tel" id="customer-phone" name="phone" autocomplete="tel" inputmode="tel" required pattern="[0-9+\-\s]{10,15}" enterkeyhint="next" aria-describedby="phone-help phone-err">
+                <span class="hint" id="phone-help">10-digit mobile number for delivery updates</span>
+                <span class="field-error" id="phone-err"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="delivery-address">Delivery address <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="delivery-address" name="address" rows="3" autocomplete="street-address" required minlength="10" maxlength="300" aria-describedby="address-help address-err"></textarea>
+              <span class="hint" id="address-help">House/Flat no., street, landmark, city &amp; state</span>
+              <span class="field-error" id="address-err"></span>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field">
+                <label for="postal-code">PIN / Postal code (Optional)</label>
+                <input type="text" id="postal-code" name="postal_code" autocomplete="postal-code" inputmode="numeric" pattern="\d{6}" maxlength="6" enterkeyhint="next" aria-describedby="pin-help pin-err">
+                <span class="hint" id="pin-help">6-digit Indian PIN code (e.g. 560045)</span>
+                <span class="field-error" id="pin-err"></span>
+              </div>
+
+              <div class="field">
+                <label for="delivery-slot">Preferred delivery speed</label>
+                <select id="delivery-slot" name="delivery_slot">
+                  <option value="standard">Standard Delivery (Within 24 hrs)</option>
+                  <option value="express">Express Pharmacy Slot (3–4 hrs)</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-card" id="rx-verification-card" hidden>
+            <legend>2. Prescription Verification (Required for Rx Items)</legend>
+            <p class="rx-notice">Your cart includes prescription-only (<strong>Rx</strong>) medicine(s). Please confirm a valid doctor's prescription for pharmacist verification.</p>
+            <div class="field">
+              <label for="rx-ref">Doctor / Prescription Reference ID (Optional for demo)</label>
+              <input type="text" id="rx-ref" name="rx_ref" placeholder="e.g. RX-2026-8412" autocorrect="off" spellcheck="false">
+            </div>
+            <label class="checkbox-row" for="rx-confirm">
+              <input type="checkbox" id="rx-confirm" name="rx_confirm">
+              <span>I confirm I hold a valid registered medical practitioner's prescription for Rx items in this order.</span>
+            </label>
+            <span class="field-error" id="rx-err"></span>
+          </fieldset>
+
+          <fieldset class="form-card">
+            <legend id="payment-legend">Payment Method</legend>
+            <div class="payment-options">
+              <label class="radio-card">
+                <input type="radio" name="payment_method" value="UPI / Instant QR" checked>
+                <span>
+                  <strong>UPI / Instant QR</strong>
+                  <small>GPay, PhonePe, Paytm, BHIM</small>
+                </span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="payment_method" value="Credit / Debit Card">
+                <span>
+                  <strong>Credit / Debit Card</strong>
+                  <small>Visa, Mastercard, RuPay</small>
+                </span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="payment_method" value="Cash on Delivery">
+                <span>
+                  <strong>Cash on Delivery</strong>
+                  <small>Pay via cash or UPI at doorstep</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="place-order-btn">Place Order</button>
+        </form>
+
+        <aside class="summary-card" aria-label="Checkout items summary">
+          <h2>Items in Your Order</h2>
+          <ul class="checkout-mini-list" id="checkout-mini-list">
+            <!-- Populated by app.js -->
+          </ul>
+          <dl class="price-breakdown">
+            <div class="price-row">
+              <dt>Subtotal</dt>
+              <dd id="checkout-subtotal">&#8377;0.00</dd>
+            </div>
+            <div class="price-row savings" id="checkout-promo-row" hidden>
+              <dt>Promo Savings</dt>
+              <dd id="checkout-promo-val">-&#8377;0.00</dd>
+            </div>
+            <div class="price-row">
+              <dt>Delivery</dt>
+              <dd id="checkout-delivery">&#8377;0.00</dd>
+            </div>
+            <div class="price-row total">
+              <dt>Total Payable</dt>
+              <dd id="checkout-total">&#8377;0.00</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== ORDER CONFIRMATION VIEW ==================== -->
+    <section id="order-confirmed-view" class="view-section container" hidden aria-labelledby="order-success-heading">
+      <div class="confirmation-card">
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 12.5l2.5 2.5L16 9.5"/>
+          </svg>
+        </div>
+        <h1 id="order-success-heading">Order Confirmed!</h1>
+        <p class="confirmation-sub" id="confirmation-message"></p>
+        <div class="receipt-box" id="receipt-details"></div>
+        <div class="confirmation-actions">
+          <button type="button" class="btn btn-primary" id="continue-after-order-btn">Continue Shopping</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <strong>MediZone</strong> &mdash; Online Medicine E-Commerce Platform
+        </div>
+        <p class="footer-note">
+          Clean, responsive healthcare storefront featuring organized therapeutic categories, instant search, cart management, and accessible checkout.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <p><strong>Project Author:</strong> Syed Asfiya (B.E. Information Science &amp; Engineering)</p>
+        <p><strong>Tech Stack:</strong> Semantic HTML5, Modern CSS3 (Grid, Flexbox, Native Dialog), Vanilla JavaScript</p>
+        <p class="disclaimer">Disclaimer: Demo catalog for portfolio showcase; always consult a licensed physician before taking medication.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== NATIVE PRODUCT DETAIL MODAL ==================== -->
+  <dialog id="product-modal" class="mz-dialog" closedby="any" aria-labelledby="modal-product-title">
+    <div class="dialog-header">
+      <h1 id="modal-product-title">Medicine Details</h1>
+      <button type="button" class="dialog-close-btn" id="close-product-modal-btn" aria-label="Close product details">&times;</button>
+    </div>
+    <div class="dialog-body" id="product-modal-body">
+      <!-- Populated by app.js -->
+    </div>
+  </dialog>
+
+  <!-- ==================== NATIVE QUICK CART MODAL ==================== -->
+  <dialog id="cart-modal" class="mz-dialog mz-dialog-cart" closedby="any" aria-labelledby="cart-modal-title">
+    <div class="dialog-header">
+      <h1 id="cart-modal-title">Quick Cart Preview</h1>
+      <button type="button" class="dialog-close-btn" id="close-cart-modal-btn" aria-label="Close quick cart">&times;</button>
+    </div>
+    <div class="dialog-body" id="cart-modal-body">
+      <!-- Populated by app.js -->
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
